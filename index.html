@@ -162,6 +162,10 @@ border-top-color:#fff;border-radius:50%;animation:sp.7s linear infinite;vertical
 <label class="f">長度</label>
 <div class="chips" id="lengthChips" role="group" aria-label="長度"></div>
 
+<label class="f">潤飾程度</label>
+<div class="chips" id="strengthChips" role="group" aria-label="潤飾程度"></div>
+<p class="hint" style="margin-top:4px">「明顯改寫」會重新組織句子、補上開頭與結尾，不會只是照抄原文；「輕微修飾」只順句子、改標點。</p>
+
 <label class="f" for="signInput">署名（公告最後一行，可留空）</label>
 <input type="text" id="signInput" maxlength="40" placeholder="例如：資訊組 啟瑞老師">
 
@@ -174,7 +178,7 @@ border-top-color:#fff;border-radius:50%;animation:sp.7s linear infinite;vertical
 
 <div class="actions">
 <button class="btn-main" id="polishBtn" type="button">✨ AI 潤飾公告</button>
-<button id="localBtn" type="button" title="不使用 AI，只把文字整理成標題與條列格式">本機快速整理</button>
+<button id="localBtn" type="button" title="不使用 AI，只把文字整理成標題與條列格式">本機快速整理（不改文字）</button>
 <button id="exampleBtn" type="button">填入範例</button>
 <button id="clearBtn" type="button">清除</button>
 </div>

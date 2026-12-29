@@ -22,6 +22,10 @@ var LENGTHS = [
 { id: "medium", label: "適中"},
 { id: "long", label: "詳細一點"},
 ];
+var STRENGTHS = [
+{ id: "strong", label: "明顯改寫"},
+{ id: "light", label: "輕微修飾"},
+];
 
 var BUILTIN_TEMPLATES = [
 {
@@ -132,6 +136,7 @@ var Core = {
 AUDIENCES: AUDIENCES,
 TONES: TONES,
 LENGTHS: LENGTHS,
+STRENGTHS: STRENGTHS,
 BUILTIN_TEMPLATES: BUILTIN_TEMPLATES,
 extractFacts: extractFacts,
 missingFacts: missingFacts,
@@ -164,7 +169,7 @@ localStorage.setItem(key, JSON.stringify(value));
 
 // ---------- 狀態 ----------
 var settings = Object.assign(
-{ audience: "teachers", tone: "warm", length: "medium", emoji: true, sign: ""},
+{ audience: "teachers", tone: "warm", length: "medium", strength: "strong", emoji: true, sign: ""},
 lsGet(LS_SET, {})
 );
 var current = null; // {formal, short, source, settings, at}
@@ -203,6 +208,7 @@ function refreshChips() {
 buildChips("audienceChips", AUDIENCES, "audience");
 buildChips("toneChips", TONES, "tone");
 buildChips("lengthChips", LENGTHS, "length");
+buildChips("strengthChips", STRENGTHS, "strength");
 }
 
 // ---------- Supabase 登入 ----------
@@ -362,6 +368,7 @@ text: text,
 audience: settings.audience,
 tone: settings.tone,
 length: settings.length,
+strength: settings.strength || "strong",
 emoji: emojiToggle.checked,
 sign: signInput.value.trim(),
 extra: extraInput.value.trim(),

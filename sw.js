@@ -1,6 +1,6 @@
 // 海湖 LINE 公告小助手 Service Worker：網路優先，離線用快取
 // 每次部署務必升版號，並與 index.html / app.js 一起上傳。
-const CACHE = "haihu-line-announce-v1";
+const CACHE = "haihu-line-announce-v2";
 const SHELL = ["./", "index.html", "app.js", "config.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", (e) => {
